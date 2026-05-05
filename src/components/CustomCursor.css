@@ -1,0 +1,32 @@
+.custom-cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  /* The original mouse is kept visible, this just follows it */
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+/* Optional: Only show custom cursor on screens that support hover (not mobile) */
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor-aura, .custom-cursor-dot {
+    display: none;
+  }
+}

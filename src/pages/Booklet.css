@@ -1,0 +1,87 @@
+.booklet-container {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.booklet-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.booklet-header h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.booklet-header p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.grade-toggle {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 1rem;
+}
+
+.toggle-btn {
+  padding: 0.75rem 2rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  color: var(--text-main);
+}
+
+.toggle-btn.active.cyan {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.toggle-btn.active.purple {
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--accent-purple);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+/* Common Viewer Layout */
+.grade-9-content, .grade-10-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Iframe Container for FlipHTML5 */
+.iframe-container {
+  width: 100%;
+  max-width: 1000px;
+  height: 600px;
+  padding: 1rem;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 10px 40px rgba(139, 92, 246, 0.15);
+}
+
+.iframe-container iframe {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: #fff; /* FlipHTML5 often needs white background */
+}
+
+/* Original Mock 3D Viewer Styles removed as they are no longer needed */

@@ -1,0 +1,229 @@
+.home-container {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-bottom: 4rem; /* For scrollable content */
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: var(--bg-dark);
+}
+
+.dynamic-bg-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dynamic-bg-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25; /* Subtle background */
+}
+
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  perspective: 1000px;
+  transform: rotateX(60deg) scale(2);
+  transform-origin: bottom;
+  animation: gridMove 20s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes gridMove {
+  0% { transform: rotateX(60deg) scale(2) translateY(0); }
+  100% { transform: rotateX(60deg) scale(2) translateY(50px); }
+}
+
+.hero-content {
+  text-align: center;
+  z-index: 1;
+  width: 100%;
+  padding-top: 2rem;
+}
+
+.hero-title {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.highlight {
+  color: var(--accent-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 3rem auto;
+}
+
+.entry-portals {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+}
+
+.portal-card {
+  perspective: 1000px;
+  cursor: pointer;
+  width: 320px;
+}
+
+.portal-inner {
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-top: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.grade-9 .portal-inner {
+  border-top-color: var(--accent-cyan);
+}
+
+.grade-10 .portal-inner {
+  border-top-color: var(--accent-purple);
+}
+
+.grade-9:hover .portal-inner {
+  box-shadow: 0 10px 40px rgba(0, 240, 255, 0.2);
+}
+
+.grade-10:hover .portal-inner {
+  box-shadow: 0 10px 40px rgba(139, 92, 246, 0.2);
+}
+
+.portal-hologram {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 900;
+  opacity: 0.1;
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  pointer-events: none;
+}
+
+.grade-9 .portal-hologram {
+  color: var(--accent-cyan);
+}
+
+.grade-10 .portal-hologram {
+  color: var(--accent-purple);
+}
+
+.portal-inner h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.portal-inner p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.portal-action {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.grade-9 .portal-action:hover {
+  background: var(--accent-cyan);
+  color: var(--bg-dark);
+  box-shadow: var(--glow-cyan);
+}
+
+.grade-10 .portal-action:hover {
+  background: var(--accent-purple);
+  color: var(--text-main);
+  box-shadow: var(--glow-purple);
+}
+
+/* Gallery Section */
+.gallery-section {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.gallery-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--accent-cyan);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: var(--glow-cyan);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  height: 180px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3);
+  border-color: var(--accent-cyan);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
